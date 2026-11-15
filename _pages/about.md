@@ -24,7 +24,7 @@ Earlier in my PhD, I explored alternative approaches for uncertainty quantificat
 [Amortized Variational Inference with Coverage Guarantees](https://proceedings.mlr.press/v235/patel24a.html), **Patel Y**, McNamara D, Loper J, Regier J, Tewari A. *International Conference on Machine Learning, 2024* 
 
 ## Manuscripts In Submission
-[Conformal Prediction for Robust Control](https://arxiv.org/abs/2405.16250), **Patel Y**, Rayan S, Tewari A.
+[Conformal Prediction for Robust Control](https://proceedings.mlr.press/v300/patel26b.html), **Patel Y**, Rayan S, Tewari A.
 
 [Conformalized Late Fusion Multi-View Learning](https://arxiv.org/abs/2405.16246), EO Rivera\*, **Patel Y**\*, (\* denotes equal contribution), Tewari A.
 

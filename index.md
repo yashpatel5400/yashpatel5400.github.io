@@ -338,7 +338,7 @@ My work has largely focused on developing methods with end-to-end statistical gu
     <img src="{{ '/static/images/logos/aistats.png' | relative_url }}" alt="AISTATS logo">
   </div>
   <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2405.16250" target="_blank" rel="noopener">Conformal Robust Control of Linear Systems</a><a class="paper-code-link" href="https://github.com/yashpatel5400/crc" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <b><a href="https://proceedings.mlr.press/v300/patel26b.html" target="_blank" rel="noopener">Conformal Robust Control of Linear Systems</a><a class="paper-code-link" href="https://github.com/yashpatel5400/crc" target="_blank" rel="noopener">[Code]</a></b><br/>
     <i>International Conference on Artificial Intelligence and Statistics (AISTATS), 2026</i><br/>
     <b>Patel, Y.</b>, Rayan, S., Tewari, A.<br/>
   </div>
@@ -449,6 +449,10 @@ My work has largely focused on developing methods with end-to-end statistical gu
 <h3 align="left" id="ai_for_science">
   Patents
 </h3>
+<b>Importance Sampling and Rate Estimation in Large-Scale Computer Systems</b><br/>
+<i>US Patent App., Patent Pending, 2026</i><br/>
+A Sinha, P Khandelwal, G Wang, I Lemhadri, R Luger, <b>Y Patel</b>, E Christophe.<br/>
+<br/>
 <b><a href="https://patents.google.com/patent/US20220413433A1/en" target="_blank" rel="noopener">Holographic Calling for Artificial Reality</a></b><br/>
 <i>US Patent App. 17/360,693</i><br/>
 AP Pozo, J Virskus, G Venkatesh, K Li, SC Chen, A Kumar, R Ranjan, BK Cabral, SA Johnson, W Ye, MA Snower, <b>Y Patel</b>.<br/>
