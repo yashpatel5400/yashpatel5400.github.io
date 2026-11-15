@@ -273,7 +273,103 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
 
 * * *
 
-My work has largely focused on developing methods with end-to-end statistical guarantees to create <b>reliable machine learning systems</b> and layering robust decision-making on top of such uncertainty estimates, especially for scientific applications. My projects largely split into three headings: <b>uncertainty quantification methodology</b>, <b>robust decision-making</b>, and <b>AI for Science</b>. Track my ongoing progress in formalizing and packaging my research projects on <a href="https://ypatel.io/leanpaper/">LeanPaper</a>.
+My work has largely focused on developing methods with end-to-end statistical guarantees to create <b>reliable machine learning systems</b> and layering robust decision-making on top of such uncertainty estimates, especially for scientific applications. My projects largely split into three headings: <b>AI for Science</b>, <b>uncertainty quantification methodology</b>, and <b>robust decision-making</b>.
+
+<h3 align="left" id="ai_for_science">
+  AI for Science
+</h3>
+
+<h4 align="left">Operator learning and PDE surrogates</h4>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/siam.png' | relative_url }}" alt="SIAM logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://arxiv.org/abs/2602.08215" target="_blank" rel="noopener">Distribution-Free Robust Predict-Then-Optimize in Function Spaces</a><a class="paper-code-link" href="https://github.com/yashpatel5400/fpo" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <i>SIAM/ASA Journal on Uncertainty Quantification (JUQ), 2026 (to appear)</i><br/>
+    <b>Patel, Y.</b>, Tewari, A.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/iclr.png' | relative_url }}" alt="ICLR logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://arxiv.org/pdf/2505.17838" target="_blank" rel="noopener">Continuum Transformers Perform In-Context Learning by Operator Gradient Descent</a><a class="paper-code-link" href="https://github.com/yashpatel5400/opicl" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <i>International Conference on Learning Representations (ICLR), 2026</i><br/>
+    <b>Patel, Y.*</b>, Mishra, A.* (* equal contribution), Tewari, A.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://arxiv.org/abs/2505.18288" target="_blank" rel="noopener">Operator Learning for Schrödinger Equation: Unitarity, Error Bounds, and Time Generalization</a><a class="paper-code-link" href="https://github.com/yashpatel5400/schrodinger_op" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <i>In Submission</i><br/>
+    <b>Patel, Y.*</b>, Subedi, U.* (* equal contribution), Tewari, A.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://arxiv.org/abs/2509.24814" target="_blank" rel="noopener">A Greedy PDE Router for Blending Neural Operators and Classical Methods</a><a class="paper-code-link" href="https://github.com/srayan00/greedy-hybrid-pde" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <i>In Submission</i><br/>
+    Rayan, S., <b>Patel, Y.</b>, Tewari, A.<br/>
+  </div>
+</div>
+
+<h4 align="left">Inference from scientific measurements</h4>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/acs.png' | relative_url }}" alt="ACS logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://doi.org/10.1021/acsmeasuresciau.6c00002" target="_blank" rel="noopener">Improved Microplastic Identification from Simultaneously Collected Photothermal Infrared and Raman Spectra Using Multiview Conformal Prediction</a></b><br/>
+    <i>ACS Measurement Science Au, 2026</i><br/>
+    Parham, R.L., Ochoa Rivera, E., Ayala, A.M., Clough, M.E., <b>Patel, Y.</b>, McNeil, A.J., Tewari, A., Ault, A.P.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a><a class="paper-code-link" href="https://github.com/yashpatel5400/galgen" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <i>ICML Machine Learning for Astrophysics Workshop, 2023</i><br/>
+    Li, Y., Xue, Z., <b>Patel, Y.</b>, Regier, J.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://www.mlsb.io/papers_2022/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments.pdf" target="_blank" rel="noopener">RL Boltzmann Generators for Conformer Generation in Data-Sparse Environments</a><a class="paper-code-link" href="https://github.com/yashpatel5400/clean_idp_rl" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
+    <i>NeurIPS Machine Learning in Structural Biology (MLSB) Workshop, 2022</i><br/>
+    <b>Patel, Y.</b>, Tewari, A.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_155.pdf" target="_blank" rel="noopener">Scalable Bayesian Inference for Finding Strong Gravitational Lenses</a><a class="paper-code-link" href="https://github.com/prob-ml/bliss" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Scalable_Bayesian_Inference_for_Finding_Strong_Gravitational_Lenses_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
+    <i>NeurIPS Machine Learning and the Physical Sciences Workshop, 2022</i><br/>
+    <b>Patel, Y.</b>, Regier, J.<br/>
+  </div>
+</div>
 
 <h3 align="left" id="uq_methods">
   Uncertainty Quantification Methodology
@@ -355,97 +451,6 @@ My work has largely focused on developing methods with end-to-end statistical gu
   </div>
 </div>
 
-<h3 align="left" id="ai_for_science">
-  AI for Science
-</h3>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/iclr.png' | relative_url }}" alt="ICLR logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/pdf/2505.17838" target="_blank" rel="noopener">Continuum Transformers Perform In-Context Learning by Operator Gradient Descent</a><a class="paper-code-link" href="https://github.com/yashpatel5400/opicl" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>International Conference on Learning Representations (ICLR), 2026</i><br/>
-    <b>Patel, Y.*</b>, Mishra, A.* (* equal contribution), Tewari, A.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/acs.png' | relative_url }}" alt="ACS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://doi.org/10.1021/acsmeasuresciau.6c00002" target="_blank" rel="noopener">Improved Microplastic Identification from Simultaneously Collected Photothermal Infrared and Raman Spectra Using Multiview Conformal Prediction</a></b><br/>
-    <i>ACS Measurement Science Au, 2026</i><br/>
-    Parham, R.L., Ochoa Rivera, E., Ayala, A.M., Clough, M.E., <b>Patel, Y.</b>, McNeil, A.J., Tewari, A., Ault, A.P.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/siam.png' | relative_url }}" alt="SIAM logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2602.08215" target="_blank" rel="noopener">Distribution-Free Robust Predict-Then-Optimize in Function Spaces</a><a class="paper-code-link" href="https://github.com/yashpatel5400/fpo" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>SIAM/ASA Journal on Uncertainty Quantification (JUQ), 2026 (to appear)</i><br/>
-    <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2505.18288" target="_blank" rel="noopener">Operator Learning for Schrödinger Equation: Unitarity, Error Bounds, and Time Generalization</a><a class="paper-code-link" href="https://github.com/yashpatel5400/schrodinger_op" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>In Submission</i><br/>
-    <b>Patel, Y.*</b>, Subedi, U.* (* equal contribution), Tewari, A.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2509.24814" target="_blank" rel="noopener">A Greedy PDE Router for Blending Neural Operators and Classical Methods</a><a class="paper-code-link" href="https://github.com/srayan00/greedy-hybrid-pde" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>In Submission</i><br/>
-    Rayan, S., <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a><a class="paper-code-link" href="https://github.com/yashpatel5400/galgen" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>ICML Machine Learning for Astrophysics Workshop, 2023</i><br/>
-    Li, Y., Xue, Z., <b>Patel, Y.</b>, Regier, J.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://www.mlsb.io/papers_2022/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments.pdf" target="_blank" rel="noopener">RL Boltzmann Generators for Conformer Generation in Data-Sparse Environments</a><a class="paper-code-link" href="https://github.com/yashpatel5400/clean_idp_rl" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>NeurIPS Machine Learning in Structural Biology (MLSB) Workshop, 2022</i><br/>
-    <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_155.pdf" target="_blank" rel="noopener">Scalable Bayesian Inference for Finding Strong Gravitational Lenses</a><a class="paper-code-link" href="https://github.com/prob-ml/bliss" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Scalable_Bayesian_Inference_for_Finding_Strong_Gravitational_Lenses_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>NeurIPS Machine Learning and the Physical Sciences Workshop, 2022</i><br/>
-    <b>Patel, Y.</b>, Regier, J.<br/>
-  </div>
-</div>
 <h3 align="left" id="ai_for_science">
   Patents
 </h3>
