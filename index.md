@@ -325,52 +325,6 @@ My work has largely focused on developing methods with end-to-end statistical gu
   </div>
 </div>
 
-<h4 align="left">Inference from scientific measurements</h4>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/acs.png' | relative_url }}" alt="ACS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://doi.org/10.1021/acsmeasuresciau.6c00002" target="_blank" rel="noopener">Improved Microplastic Identification from Simultaneously Collected Photothermal Infrared and Raman Spectra Using Multiview Conformal Prediction</a></b><br/>
-    <i>ACS Measurement Science Au, 2026</i><br/>
-    Parham, R.L., Ochoa Rivera, E., Ayala, A.M., Clough, M.E., <b>Patel, Y.</b>, McNeil, A.J., Tewari, A., Ault, A.P.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a><a class="paper-code-link" href="https://github.com/yashpatel5400/galgen" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>ICML Machine Learning for Astrophysics Workshop, 2023</i><br/>
-    Li, Y., Xue, Z., <b>Patel, Y.</b>, Regier, J.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://www.mlsb.io/papers_2022/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments.pdf" target="_blank" rel="noopener">RL Boltzmann Generators for Conformer Generation in Data-Sparse Environments</a><a class="paper-code-link" href="https://github.com/yashpatel5400/clean_idp_rl" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>NeurIPS Machine Learning in Structural Biology (MLSB) Workshop, 2022</i><br/>
-    <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
-</div>
-
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_155.pdf" target="_blank" rel="noopener">Scalable Bayesian Inference for Finding Strong Gravitational Lenses</a><a class="paper-code-link" href="https://github.com/prob-ml/bliss" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Scalable_Bayesian_Inference_for_Finding_Strong_Gravitational_Lenses_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>NeurIPS Machine Learning and the Physical Sciences Workshop, 2022</i><br/>
-    <b>Patel, Y.</b>, Regier, J.<br/>
-  </div>
-</div>
-
 <h3 align="left" id="uq_methods">
   Uncertainty Quantification Methodology
 </h3>
@@ -448,6 +402,54 @@ My work has largely focused on developing methods with end-to-end statistical gu
     <b><a href="https://openreview.net/pdf?id=WavglEUVTR" target="_blank" rel="noopener">Non-Parametric Conformal Distributionally Robust Optimization</a></b><br/>
     <i>ICML Workshop on Structured Probabilistic Inference &amp; Generative Modeling, 2024</i><br/>
     <b>Patel, Y.</b>, Cao, G., Tewari, A.<br/>
+  </div>
+</div>
+
+<h3 align="left" id="scientific_inference">
+  Inference from Scientific Measurements
+</h3>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/acs.png' | relative_url }}" alt="ACS logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://doi.org/10.1021/acsmeasuresciau.6c00002" target="_blank" rel="noopener">Improved Microplastic Identification from Simultaneously Collected Photothermal Infrared and Raman Spectra Using Multiview Conformal Prediction</a></b><br/>
+    <i>ACS Measurement Science Au, 2026</i><br/>
+    Parham, R.L., Ochoa Rivera, E., Ayala, A.M., Clough, M.E., <b>Patel, Y.</b>, McNeil, A.J., Tewari, A., Ault, A.P.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a><a class="paper-code-link" href="https://github.com/yashpatel5400/galgen" target="_blank" rel="noopener">[Code]</a></b><br/>
+    <i>ICML Machine Learning for Astrophysics Workshop, 2023</i><br/>
+    Li, Y., Xue, Z., <b>Patel, Y.</b>, Regier, J.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://www.mlsb.io/papers_2022/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments.pdf" target="_blank" rel="noopener">RL Boltzmann Generators for Conformer Generation in Data-Sparse Environments</a><a class="paper-code-link" href="https://github.com/yashpatel5400/clean_idp_rl" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
+    <i>NeurIPS Machine Learning in Structural Biology (MLSB) Workshop, 2022</i><br/>
+    <b>Patel, Y.</b>, Tewari, A.<br/>
+  </div>
+</div>
+
+<div class="paper-entry">
+  <div class="paper-logo">
+    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  </div>
+  <div class="paper-body">
+    <b><a href="https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_155.pdf" target="_blank" rel="noopener">Scalable Bayesian Inference for Finding Strong Gravitational Lenses</a><a class="paper-code-link" href="https://github.com/prob-ml/bliss" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Scalable_Bayesian_Inference_for_Finding_Strong_Gravitational_Lenses_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
+    <i>NeurIPS Machine Learning and the Physical Sciences Workshop, 2022</i><br/>
+    <b>Patel, Y.</b>, Regier, J.<br/>
   </div>
 </div>
 
