@@ -1,0 +1,21 @@
+<div class="nav-anchor">
+<nav class="book-nav" aria-label="Site">
+  <a class="book-nav-title" href="{{ '/' | relative_url }}"><span>Yash</span> <span>Patel</span></a>
+  <button type="button" class="book-nav-toggle" aria-expanded="false" aria-controls="book-nav-body"><span aria-hidden="true">≡</span><span class="sr-only">Contents</span></button>
+  <div class="book-nav-body" id="book-nav-body">
+    <h2><a href="{{ '/blog/' | relative_url }}"{% if page.permalink == '/blog/' %} aria-current="page"{% endif %}>Blog</a></h2>
+    <ul>
+      {% assign total = site.posts | size %}
+      {% for post in site.posts limit: 14 %}
+      <li><a href="{{ post.url | relative_url }}"{% if post.url == page.url %} aria-current="page"{% endif %}><span class="num">{{ total | minus: forloop.index0 }}</span><span>{{ post.title }}</span></a>
+      {% if post.url == page.url %}<ul class="headings" data-headings hidden></ul>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <div class="turn">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← Previous</a>{% endif %}
+      {% if page.layout == 'post' %}<a href="{{ '/blog/' | relative_url }}">↑ Up</a>{% else %}<a href="{{ '/' | relative_url }}">↑ Home</a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}">Next →</a>{% endif %}
+    </div>
+  </div>
+</nav>
+</div>

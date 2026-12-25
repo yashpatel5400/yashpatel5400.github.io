@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+{% include book-head.html %}
+</head>
+<body class="home">
+<div class="home-page">
+<header class="cover">
+<h1 class="cover-title"><span>Yash</span> <span>Patel</span></h1>
+{% include cover-art.html %}
+{% include cover-art-tall.html %}
+</header>
+<nav class="home-bar" aria-label="Sections">
+<a class="home-bar-name" href="#top">Yash Patel</a>
+<div class="home-bar-links">
+<a class="narrow-only" href="#experience">Experience</a>
+<a class="narrow-only" href="#papers">Papers</a>
+<a class="narrow-only wide-only" href="#patents">Patents</a>
+<a class="narrow-only" href="#mentoring">Mentoring</a>
+<a class="narrow-only" href="#projects">Projects</a>
+<a href="{{ '/blog/' | relative_url }}">Blog</a>
+</div>
+</nav>
+<main>
+{{ content }}
+</main>
+</div>
+<script>
+// The bar shows the name only once the big one on the cover has scrolled away.
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (entries) {
+    document.body.classList.toggle('cover-name-visible', entries[entries.length - 1].isIntersecting);
+  }).observe(document.querySelector('.cover-title'));
+}
+</script>
+{% include new-tab.html %}
+</body>
+</html>

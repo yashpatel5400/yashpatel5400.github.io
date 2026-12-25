@@ -1,0 +1,7 @@
+<script>
+// Links that leave the site, and documents, open in a new tab.
+document.querySelectorAll('a[href]').forEach(function (a) {
+  var out = /^https?:$/.test(a.protocol) && a.origin !== location.origin;
+  if (out || /\.(pdf|mp4|png|jpe?g)$/i.test(a.pathname)) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+</script>

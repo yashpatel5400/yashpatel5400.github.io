@@ -91,6 +91,7 @@ Requirements:
 - `GET /api/posts` (Bearer token)
 - `GET /api/posts/<filename>.md` (Bearer token)
 - `POST /api/publish` (Bearer token)
+- `POST /api/images` (Bearer token; `filename`, `content_base64`; commits to `static/images/blog/`)
 - `POST /api/previews` (Bearer token, create shareable preview link)
 - `GET /preview/<preview_id>` (public, read-only shared preview page)
 - `GET /api/previews/<preview_id>/comments` (public, list saved preview comments)

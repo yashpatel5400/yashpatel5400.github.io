@@ -1,0 +1,51 @@
+<nav class="side-toc" aria-label="Contents">
+<ul>
+<li><a href="#experience">Experience</a>
+<ul>
+<li><a href="#harmonic">Harmonic</a></li>
+<li><a href="#anthropic">Anthropic</a></li>
+<li><a href="#university-of-michigan">University of Michigan</a></li>
+<li><a href="#meta">Meta</a></li>
+<li><a href="#princeton">Princeton University</a></li>
+</ul></li>
+<li><a href="#papers">Selected Papers</a>
+<ul>
+<li><a href="#ai_for_science">AI for Science</a></li>
+<li><a href="#uq_methods">Uncertainty Quantification</a></li>
+<li><a href="#robust_decision_making">Robust Decision-Making</a></li>
+<li><a href="#scientific_inference">Scientific Measurements</a></li>
+</ul></li>
+<li><a href="#patents">Patents</a></li>
+<li><a href="#mentoring">Mentoring</a></li>
+<li><a href="#projects">Highlighted Projects</a></li>
+<li><a href="#miscellaneous">Miscellaneous</a></li>
+</ul>
+</nav>
+<script>
+// Mark the section being read, and open its sub-entries.
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('.side-toc');
+  var items = Array.from(nav.querySelectorAll('a')).map(function (a) {
+    return { link: a, target: document.getElementById(a.getAttribute('href').slice(1)) };
+  }).filter(function (i) { return i.target; });
+  var current = null, queued = false;
+  function update() {
+    queued = false;
+    var line = Math.min(200, window.innerHeight * 0.3), now = null;
+    items.forEach(function (i) { if (i.target.getBoundingClientRect().top <= line) now = i; });
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) now = items[items.length - 1];
+    if (now === current) return;
+    current = now;
+    nav.querySelectorAll('.is-current').forEach(function (li) { li.classList.remove('is-current'); });
+    nav.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (!now) return;
+    now.link.setAttribute('aria-current', 'true');
+    for (var li = now.link.closest('li'); li; li = li.parentElement.closest('li')) li.classList.add('is-current');
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', update);
+  update();
+});
+</script>

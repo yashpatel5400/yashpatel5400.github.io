@@ -23,6 +23,15 @@ from pathlib import Path
 from typing import Any
 
 MAX_JSON_BODY_BYTES = 2 * 1024 * 1024
+MAX_IMAGE_BYTES = 6 * 1024 * 1024
+IMAGE_DIR = "static/images/blog"
+IMAGE_FILENAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,90}\.(png|jpg|webp|gif)$")
+IMAGE_SIGNATURES = {
+    "png": (b"\x89PNG\r\n\x1a\n",),
+    "jpg": (b"\xff\xd8\xff",),
+    "webp": (b"RIFF",),
+    "gif": (b"GIF87a", b"GIF89a"),
+}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.md$")
 PREVIEW_ID_RE = re.compile(r"^[A-Za-z0-9_-]{16,120}$")
@@ -970,6 +979,25 @@ class GitHubPublisher:
             "html_url": html_url,
         }
 
+    def upload_image(self, filename: str, data: bytes) -> str:
+        """Commit an image for use in posts and return its path on the site."""
+        if not self.configured:
+            raise RuntimeError("GitHub publishing is not configured.")
+        repo_path = f"{IMAGE_DIR}/{filename}"
+        # No "sha" is sent, so GitHub refuses to overwrite an existing file.
+        status, response_payload = self._json_request(
+            "PUT",
+            f"/repos/{self.repo}/contents/{urllib.parse.quote(repo_path, safe='/')}",
+            payload={
+                "message": f"Add image: {filename}",
+                "content": base64.b64encode(data).decode("ascii"),
+                "branch": self.branch,
+            },
+        )
+        if status != 201:
+            raise RuntimeError(self._github_error(status, response_payload))
+        return f"/{repo_path}"
+
     def delete_post(self, filename: str) -> bool:
         if not self.configured:
             raise RuntimeError("GitHub publishing is not configured.")
@@ -1179,12 +1207,12 @@ class DraftApiHandler(BaseHTTPRequestHandler):
             return origin
         return None
 
-    def _read_json(self) -> dict[str, Any]:
+    def _read_json(self, max_bytes: int = MAX_JSON_BODY_BYTES) -> dict[str, Any]:
         raw_length = self.headers.get("Content-Length")
         if raw_length is None:
             raise ValueError("Missing Content-Length")
         length = int(raw_length)
-        if length < 0 or length > MAX_JSON_BODY_BYTES:
+        if length < 0 or length > max_bytes:
             raise ValueError("Request too large")
         body = self.rfile.read(length)
         payload = json.loads(body.decode("utf-8"))
@@ -1304,24 +1332,23 @@ class DraftApiHandler(BaseHTTPRequestHandler):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>{escaped_title} (Shared Preview)</title>
-  <link rel="stylesheet" href="{site_base}/assets/css/style.css">
-  <link rel="stylesheet" href="{site_base}/static/css/custom.css">
+  <link rel="stylesheet" href="{site_base}/static/css/book.css">
   <style>
     .post-preview-banner {{
       margin: 0 0 0.8rem;
-      border: 1px solid #d6e2f5;
-      border-radius: 10px;
-      background: #f4f8ff;
-      color: #35557f;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: var(--sand);
+      color: var(--text);
       padding: 0.6rem 0.75rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.85rem;
+      font-family: var(--sans);
+      font-size: 1rem;
     }}
     .blog-standalone .shared-preview-wrapper {{
       width: 100%;
-      max-width: none !important;
-      margin: 0;
-      padding: 0 1.1rem 0 0.95rem;
+      max-width: 1080px !important;
+      margin: 0 auto;
+      padding: 24px 24px 72px;
       box-sizing: border-box;
     }}
     .blog-standalone .shared-preview-wrapper > section {{
@@ -1331,8 +1358,8 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     }}
     .shared-preview-layout {{
       display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr);
-      gap: 1.3rem;
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      gap: 48px;
       align-items: start;
       position: relative;
     }}
@@ -1349,34 +1376,30 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.84rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
       font-weight: 600;
-      color: #4b5c76;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      color: var(--muted);
     }}
     .shared-preview-identity input {{
       min-width: 220px;
       max-width: 280px;
-      border: 1px solid #cfd8ea;
-      border-radius: 9px;
+      border: 1px solid #c9b9a3;
+      border-radius: 3px;
       padding: 0.45rem 0.6rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       font-size: 0.95rem;
-      letter-spacing: 0;
-      text-transform: none;
-      color: #1f2937;
+      color: var(--text);
       background: #fff;
     }}
     .shared-preview-identity input:focus {{
       outline: none;
-      border-color: #3e6ddd;
-      box-shadow: 0 0 0 3px rgba(76, 114, 211, 0.2);
+      border-color: var(--link);
+      box-shadow: 0 0 0 3px rgba(162, 63, 38, 0.16);
     }}
     .shared-preview-comments-rail {{
       position: relative;
-      border-left: 1px solid #dde3ef;
+      border-left: 1px solid var(--rule);
       padding-left: 1rem;
       min-height: 220px;
       min-width: 0;
@@ -1386,18 +1409,17 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       min-height: 220px;
     }}
     .shared-preview-comments-empty {{
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       font-size: 0.9rem;
-      color: #6b7788;
+      color: var(--muted);
     }}
     .shared-preview-comment-card {{
       position: absolute;
       left: 0;
       right: 0;
-      border: 1px solid #d4dcec;
-      border-radius: 12px;
-      background: #f8faff;
-      box-shadow: 0 8px 18px rgba(29, 52, 84, 0.08);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: #fffdf9;
       padding: 0.65rem 0.7rem;
     }}
     .shared-preview-comment-meta-row {{
@@ -1409,24 +1431,24 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     }}
     .shared-preview-comment-meta {{
       margin: 0;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.8rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #4f5f79;
+      color: var(--muted);
     }}
     .shared-preview-comment-delete {{
+      font-family: var(--sans);
       border: 0;
       background: transparent;
-      color: #d14b4b;
+      color: var(--link);
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       padding: 0.1rem 0.2rem;
       line-height: 1;
     }}
     .shared-preview-comment-delete:hover {{
-      color: #ad2f2f;
+      color: var(--link-dark);
     }}
     .shared-preview-comment-delete-confirm {{
       margin: 0.5rem 0 0;
@@ -1434,27 +1456,26 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       align-items: center;
       flex-wrap: wrap;
       gap: 0.35rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.78rem;
-      color: #53627b;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--muted);
     }}
     .shared-preview-comment-delete-confirm button {{
       border: 0;
-      border-radius: 999px;
+      border-radius: 3px;
       padding: 0.28rem 0.58rem;
       cursor: pointer;
-      font-size: 0.76rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
     }}
     .shared-preview-comment-delete-confirm [data-delete-confirm] {{
-      background: #d14b4b;
+      background: var(--link);
       color: #fff;
     }}
     .shared-preview-comment-delete-confirm [data-delete-cancel] {{
-      background: #e6ebf5;
-      color: #455369;
+      background: var(--sand);
+      color: var(--text);
     }}
     .shared-preview-comment-delete-confirm button[disabled] {{
       opacity: 0.72;
@@ -1463,17 +1484,17 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     .shared-preview-comment-quote {{
       margin: 0 0 0.35rem;
       padding: 0.25rem 0.45rem;
-      border-left: 3px solid #4f7fe3;
-      border-radius: 6px;
-      background: #eaf0ff;
-      font-size: 0.83rem;
-      color: #3f5069;
+      border-left: 3px solid var(--mist);
+      border-radius: 3px;
+      background: var(--code-bg);
+      font-size: 0.95rem;
+      color: #54453a;
     }}
     .shared-preview-comment-body {{
       margin: 0;
       font-size: 0.92rem;
       line-height: 1.45;
-      color: #1f2937;
+      color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
     }}
@@ -1483,20 +1504,20 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       box-sizing: border-box;
       min-height: 84px;
       resize: vertical;
-      border: 1px solid #cbd6eb;
-      border-radius: 8px;
+      border: 1px solid #c9b9a3;
+      border-radius: 3px;
       background: #fff;
-      color: #111827;
+      color: var(--text);
       font-size: 0.92rem;
       line-height: 1.45;
       padding: 0.5rem 0.55rem;
       margin: 0 0 0.55rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
     }}
     .shared-preview-comment-compose textarea:focus {{
       outline: none;
-      border-color: #3e6ddd;
-      box-shadow: 0 0 0 3px rgba(76, 114, 211, 0.2);
+      border-color: var(--link);
+      box-shadow: 0 0 0 3px rgba(162, 63, 38, 0.16);
     }}
     .shared-preview-comment-compose-actions {{
       display: flex;
@@ -1506,16 +1527,15 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     }}
     .shared-preview-comment-compose-actions button {{
       border: 0;
-      border-radius: 999px;
+      border-radius: 3px;
       padding: 0.35rem 0.65rem;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
     }}
     .shared-preview-comment-compose-actions [data-comment-save] {{
-      background: #2f5bd3;
+      background: var(--brick);
       color: #fff;
     }}
     .shared-preview-comment-compose-actions [data-comment-save][disabled] {{
@@ -1523,29 +1543,27 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       cursor: default;
     }}
     .shared-preview-comment-compose-actions [data-comment-cancel] {{
-      background: #e6ebf5;
-      color: #455369;
+      background: var(--sand);
+      color: var(--text);
     }}
     .shared-preview-comment-compose-error {{
       margin: 0;
       min-height: 1.1rem;
-      color: #c23a3a;
-      font-size: 0.78rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      color: var(--link);
+      font-size: 0.9rem;
+      font-family: var(--sans);
     }}
     .shared-preview-global-comments {{
       margin-top: 1.7rem;
       padding-top: 1rem;
-      border-top: 1px solid #dde3ef;
+      border-top: 1px solid var(--rule);
     }}
     .shared-preview-global-comments h3 {{
       margin: 0 0 0.6rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #53627b;
+      color: var(--muted);
     }}
     .shared-preview-global-comments-list {{
       display: grid;
@@ -1555,16 +1573,15 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     }}
     .shared-preview-global-comments-empty {{
       margin: 0 0 0.7rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       font-size: 0.9rem;
-      color: #6b7788;
+      color: var(--muted);
     }}
     .shared-preview-global-comment-card {{
       position: relative;
-      border: 1px solid #d4dcec;
-      border-radius: 12px;
-      background: #f8faff;
-      box-shadow: 0 8px 18px rgba(29, 52, 84, 0.06);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: #fffdf9;
       padding: 0.65rem 0.7rem;
     }}
     .shared-preview-global-compose textarea {{
@@ -1573,20 +1590,20 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       box-sizing: border-box;
       min-height: 90px;
       resize: vertical;
-      border: 1px solid #cbd6eb;
-      border-radius: 8px;
+      border: 1px solid #c9b9a3;
+      border-radius: 3px;
       background: #fff;
-      color: #111827;
+      color: var(--text);
       font-size: 0.92rem;
       line-height: 1.45;
       padding: 0.5rem 0.55rem;
       margin: 0 0 0.55rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--sans);
     }}
     .shared-preview-global-compose textarea:focus {{
       outline: none;
-      border-color: #3e6ddd;
-      box-shadow: 0 0 0 3px rgba(76, 114, 211, 0.2);
+      border-color: var(--link);
+      box-shadow: 0 0 0 3px rgba(162, 63, 38, 0.16);
     }}
     .shared-preview-global-compose-actions {{
       display: flex;
@@ -1596,14 +1613,13 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     }}
     .shared-preview-global-compose-actions button {{
       border: 0;
-      border-radius: 999px;
+      border-radius: 3px;
       padding: 0.35rem 0.65rem;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
-      background: #2f5bd3;
+      font-family: var(--sans);
+      background: var(--brick);
       color: #fff;
     }}
     .shared-preview-global-compose-actions button[disabled] {{
@@ -1613,24 +1629,23 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     .shared-preview-global-compose-error {{
       margin: 0;
       min-height: 1.1rem;
-      color: #c23a3a;
-      font-size: 0.78rem;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+      color: var(--link);
+      font-size: 0.9rem;
+      font-family: var(--sans);
     }}
     .shared-preview-comment-trigger {{
       position: fixed;
       z-index: 3000;
       border: 0;
-      border-radius: 999px;
-      background: #2f5bd3;
+      border-radius: 3px;
+      background: var(--brick);
       color: #fff;
-      font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.82rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       padding: 0.4rem 0.65rem;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(34, 69, 148, 0.28);
+      box-shadow: 0 10px 26px rgba(53, 39, 30, 0.25);
     }}
     .shared-preview-comment-trigger[disabled] {{
       opacity: 0.75;
@@ -1646,17 +1661,17 @@ class DraftApiHandler(BaseHTTPRequestHandler):
     .shared-preview-highlight-rect {{
       position: absolute;
       border-radius: 3px;
-      background: rgba(69, 108, 214, 0.18);
+      background: rgba(214, 138, 60, 0.18);
     }}
     .shared-preview-highlight-rect.is-draft {{
-      background: rgba(69, 108, 214, 0.29);
+      background: rgba(214, 138, 60, 0.29);
     }}
     ::highlight(shared-preview-commented) {{
-      background: rgba(69, 108, 214, 0.2);
+      background: rgba(214, 138, 60, 0.2);
       color: inherit;
     }}
     ::highlight(shared-preview-draft) {{
-      background: rgba(69, 108, 214, 0.3);
+      background: rgba(214, 138, 60, 0.3);
       color: inherit;
     }}
     @media (max-width: 980px) {{
@@ -1674,7 +1689,7 @@ class DraftApiHandler(BaseHTTPRequestHandler):
       }}
       .shared-preview-comments-rail {{
         border-left: 0;
-        border-top: 1px solid #dde3ef;
+        border-top: 1px solid var(--rule);
         padding-left: 0;
         padding-top: 0.85rem;
       }}
@@ -1684,6 +1699,8 @@ class DraftApiHandler(BaseHTTPRequestHandler):
         margin-bottom: 0.65rem;
       }}
     }}
+    .shared-preview-layout .page-title {{ padding-top: 30px; }}
+    .post-breadcrumb {{ font: 400 16px/24px var(--sans); }}
   </style>
 </head>
 <body class="blog-standalone">
@@ -1697,9 +1714,9 @@ class DraftApiHandler(BaseHTTPRequestHandler):
             <input id="preview-commenter-name" type="text" maxlength="80" placeholder="Your name">
           </div>
           <p class="post-breadcrumb"><a href="{site_base}/blog/">&larr; Back to Blog</a></p>
-          <h2 class="post-title">{escaped_title}</h2>
-          <p class="post-date" id="preview-post-date"></p>
-          <div class="post-content" id="preview-post-body"></div>
+          <h1 class="page-title">{escaped_title}</h1>
+          <p class="page-date" id="preview-post-date"></p>
+          <div class="prose" id="preview-post-body"></div>
           <section class="shared-preview-global-comments" id="preview-global-comments">
             <h3>Global Comments</h3>
             <div class="shared-preview-global-comments-list" id="preview-global-comments-list"></div>
@@ -2820,17 +2837,12 @@ class DraftApiHandler(BaseHTTPRequestHandler):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Preview not found</title>
-  <link rel="stylesheet" href="{site_base}/assets/css/style.css">
-  <link rel="stylesheet" href="{site_base}/static/css/custom.css">
+  <link rel="stylesheet" href="{site_base}/static/css/book.css">
 </head>
 <body class="blog-standalone">
-  <div class="wrapper">
-    <section>
-      <article class="post-article">
-        <h2 class="post-title">Preview Not Available</h2>
-        <p class="post-content">This preview link is invalid or has expired.</p>
-      </article>
-    </section>
+  <div style="max-width: 620px; margin: 0 auto; padding: 0 24px;">
+    <h1 class="page-title">Preview not available</h1>
+    <p class="page-date">This preview link is invalid or has expired.</p>
   </div>
 </body>
 </html>
@@ -3138,6 +3150,33 @@ class DraftApiHandler(BaseHTTPRequestHandler):
                         },
                     )
                 self._send_json(200, {"post": post}, origin)
+            except Exception as exc:  # noqa: BLE001
+                self._send_json(502, {"error": str(exc)}, origin)
+            return
+
+        if parsed.path == "/api/images":
+            if not self._authorized():
+                self._send_json(401, {"error": "Unauthorized"}, origin)
+                return
+            if not self.server.publisher.configured:
+                self._send_json(503, {"error": "GitHub publishing is not configured."}, origin)
+                return
+            try:
+                payload = self._read_json(max_bytes=MAX_IMAGE_BYTES * 4 // 3 + 4096)
+                filename = str(payload.get("filename", ""))
+                match = IMAGE_FILENAME_RE.match(filename)
+                if not match:
+                    raise ValueError("Invalid image filename")
+                data = base64.b64decode(str(payload.get("content_base64", "")), validate=True)
+                if not data or len(data) > MAX_IMAGE_BYTES:
+                    raise ValueError("Image is empty or too large")
+                if not data.startswith(IMAGE_SIGNATURES[match.group(1)]):
+                    raise ValueError("File contents don't match the image type")
+            except Exception as exc:  # noqa: BLE001
+                self._send_json(400, {"error": str(exc)}, origin)
+                return
+            try:
+                self._send_json(200, {"path": self.server.publisher.upload_image(filename, data)}, origin)
             except Exception as exc:  # noqa: BLE001
                 self._send_json(502, {"error": str(exc)}, origin)
             return

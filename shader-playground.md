@@ -4,13 +4,7 @@ title: Shader Playground
 permalink: /shader-playground/
 ---
 
-<p align="center">
-  <a href="{{ '/' | relative_url }}">Home</a> |
-  <a href="{{ '/' | relative_url }}#papers">Selected Papers</a> |
-  <a href="{{ '/' | relative_url }}#mentoring">Mentoring</a> |
-  <a href="{{ '/' | relative_url }}#projects">Projects</a> |
-  <a href="{{ '/blog/' | relative_url }}">Blog</a>
-</p>
+<h1 class="page-title">Shader Playground</h1>
 
 <div class="shader-playground">
   <div class="shader-stage">
@@ -36,134 +30,33 @@ permalink: /shader-playground/
 </div>
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
 <style>
-.shader-playground {
-  margin: 2rem 0 4rem;
-}
-
-.shader-editor-wrapper {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-}
-
-@media (max-width: 992px) {
-  .shader-editor-wrapper {
-    grid-template-columns: 1fr;
-  }
-}
-
-.shader-editor-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-  color: #94a3b8;
-  font-size: 0.9rem;
-}
-
-.shader-editor-actions {
-  display: flex;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
-.shader-editor-actions button {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
-  border: none;
-  color: white;
-  padding: 0.32rem 0.85rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.shader-editor-actions button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
-}
-
-.shader-editor-actions button:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
-
-.shader-editor-toolbar label {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  color: #cbd5f5;
-}
-
-.shader-editor-toolbar select {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #e2e8f0;
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  font-family: "Source Code Pro", monospace;
-  font-size: 0.9rem;
-}
-
-.shader-editor-toolbar select:focus {
-  outline: none;
-  border-color: rgba(59, 130, 246, 0.6);
-}
-
-.shader-stage {
-  position: relative;
-  background: #0f172a;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
-  margin: 0 0 0.4rem 0;
-}
-
-#shader-canvas {
-  width: 100%;
-  height: 360px;
-  display: block;
-  background: radial-gradient(circle at center, #1f2937 0%, #0f172a 60%, #020617 100%);
-}
-
-.shader-error {
-  display: none;
-  padding: 0.6rem 1rem;
-  color: #fca5a5;
-  font-family: 'Source Code Pro', monospace;
-  font-size: 0.85rem;
-  white-space: pre-wrap;
-}
-
-.shader-error.is-visible {
-  display: block;
-}
-
-.shader-editor-container {
-  background: #0f172a;
-  border-radius: 12px;
-  padding: 0.75rem;
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
-  color: #e2e8f0;
-  font-family: 'Source Code Pro', monospace;
-}
-
-.shader-editor-container .CodeMirror {
-  height: 360px;
-  font-family: 'Source Code Pro', monospace;
-  font-size: 0.95rem;
-  border-radius: 8px;
-}
-
-@media (max-width: 768px) {
-  #shader-canvas,
-  .shader-editor-container .CodeMirror {
-    height: 260px;
-  }
+.shader-playground { margin: 36px calc(var(--col) * -7) 0 0; }
+.shader-stage { position: relative; overflow: hidden; border-radius: 3px; background: var(--night); }
+#shader-canvas { display: block; width: 100%; height: 420px; }
+.shader-error { display: none; padding: 12px 18px; color: #f3c7a8; font: 14px/21px var(--mono); white-space: pre-wrap; }
+.shader-error.is-visible { display: block; }
+.shader-editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; padding: 14px 0; font: 400 16px/24px var(--sans); color: var(--muted); }
+.shader-editor-toolbar select { padding: 6px 9px; border: 1px solid #c9b9a3; border-radius: 3px; background: #fffdf9; color: var(--text); font: inherit; }
+.shader-editor-actions { display: flex; gap: 18px; margin-left: auto; }
+.shader-editor-actions button { padding: 7px 0; border: 0; background: none; color: var(--link); font: 600 16px/24px var(--sans); cursor: pointer; }
+.shader-editor-actions #run-shader { padding: 7px 18px; border-radius: 3px; background: var(--brick); color: var(--cream); }
+.shader-editor-actions #run-shader:hover { background: var(--link-dark); }
+.shader-editor-container .CodeMirror { height: 480px; border-radius: 3px; background: var(--code-bg); color: #54453a; font: 14px/21px var(--mono); }
+.cm-s-sand .CodeMirror-gutters { border: 0; background: var(--code-bg); }
+.cm-s-sand .CodeMirror-linenumber { color: #9a8570; }
+.cm-s-sand .CodeMirror-cursor { border-left: 2px solid var(--link); }
+.cm-s-sand .CodeMirror-selected { background: #ecd3c2; }
+.cm-s-sand .cm-keyword, .cm-s-sand .cm-meta { color: #a23f26; }
+.cm-s-sand .cm-number, .cm-s-sand .cm-atom { color: #9a5b12; }
+.cm-s-sand .cm-comment { color: #7d6f62; }
+.cm-s-sand .cm-variable-3, .cm-s-sand .cm-type { color: #2f6b62; }
+.cm-s-sand .cm-builtin, .cm-s-sand .cm-def { color: #5b3a7a; }
+@media (max-width: 960px) {
+  .shader-playground { margin-right: 0; }
+  #shader-canvas, .shader-editor-container .CodeMirror { height: 280px; }
 }
 </style>
 <script>
@@ -605,7 +498,7 @@ void main() {
   const editor = CodeMirror(document.getElementById('shader-editor'), {
     value: defaultFragment,
     mode: 'x-shader/x-fragment',
-    theme: 'monokai',
+    theme: 'sand',
     lineNumbers: true,
     indentUnit: 2,
     tabSize: 2,

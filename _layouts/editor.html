@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+{% include book-head.html %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ '/static/css/editor.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body class="book editor-page">
+{{ content }}
+<script src="{{ '/static/js/book.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-base="{{ '/' | relative_url }}"></script>
+<script src="{{ '/static/js/editor.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>

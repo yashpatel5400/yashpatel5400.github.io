@@ -1,33 +1,30 @@
 ---
 layout: default
 ---
-
-<article class="post-article">
-  <p class="post-breadcrumb"><a href="{{ '/blog/' | relative_url }}">&larr; Back to Blog</a></p>
-  <h2 class="post-title">{{ page.title }}</h2>
-  {% if page.date %}
-  <p class="post-date">{{ page.date | date: "%B %d, %Y" }}</p>
-  {% endif %}
-  <div class="post-content">
-    {{ content }}
-  </div>
-  <section class="post-comments">
-    <h3>Comments</h3>
-    <div id="utterances-thread"></div>
-    <noscript>Please enable JavaScript to view the comments.</noscript>
-    <script>
-      (function() {
-        if (document.getElementById('utterances-frame')) return;
-        var script = document.createElement('script');
-        script.src = 'https://utteranc.es/client.js';
-        script.async = true;
-        script.setAttribute('repo', 'yashpatel5400/yashpatel5400.github.io');
-        script.setAttribute('issue-term', 'pathname');
-        script.setAttribute('label', 'blog-comment');
-        script.setAttribute('theme', 'github-light');
-        script.setAttribute('crossorigin', 'anonymous');
-        document.getElementById('utterances-thread').appendChild(script);
-      })();
-    </script>
-  </section>
+{% assign n = 0 %}{% for p in site.posts %}{% if p.url == page.url %}{% assign n = site.posts | size | minus: forloop.index0 %}{% endif %}{% endfor %}
+<article>
+<span class="page-number" aria-hidden="true">{{ n }}</span>
+<h1 class="page-title">{{ page.title }}</h1>
+<p class="page-date">{{ page.date | date: "%B %-d, %Y" }}<a class="owner-link" data-owner hidden href="{{ '/edit/' | relative_url }}?post={{ page.path | split: '/' | last }}">Edit this post</a></p>
+<div class="prose" data-post>
+{{ content }}
+</div>
 </article>
+<section class="comments">
+<h2>Comments</h2>
+<div id="utterances-thread"></div>
+<noscript>Please enable JavaScript to view the comments.</noscript>
+<script>
+(function() {
+  var script = document.createElement('script');
+  script.src = 'https://utteranc.es/client.js';
+  script.async = true;
+  script.setAttribute('repo', 'yashpatel5400/yashpatel5400.github.io');
+  script.setAttribute('issue-term', 'pathname');
+  script.setAttribute('label', 'blog-comment');
+  script.setAttribute('theme', 'github-light');
+  script.setAttribute('crossorigin', 'anonymous');
+  document.getElementById('utterances-thread').appendChild(script);
+})();
+</script>
+</section>

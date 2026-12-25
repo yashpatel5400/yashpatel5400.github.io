@@ -1,19 +1,30 @@
 ---
-layout: default
+layout: home
 title: Yash Patel
 ---
 
-<p align="center">
-<span class="nav-current">Home</span> | <a href="#papers">Selected Papers</a> | <a href="#mentoring">Mentoring</a> | <a href="#projects">Projects</a> | <a href="{{ '/blog/' | relative_url }}">Blog</a>
-</p>
+<div class="home-columns">
+<aside class="home-side" aria-label="Contact and profiles">
+<img src="{{ '/headshot.jpg' | relative_url }}" alt="Yash Patel" width="200" height="200">
+{% include links.html class="side-links" %}
+{% include side-contents.html %}
+</aside>
 
-Hi! I'm a research engineer at <a href="https://harmonic.fun/">Harmonic</a> working primarily on post-training and search algorithms. I have previously worked as a research fellow at <a href="#anthropic">Anthropic</a> on robotics red-teaming, a senior software engineer at <a href="#meta">Meta</a> on computer vision/graphics, and a software engineering intern at <a href="#waymo">Waymo</a> on importance sampling and studied at the <a href="#university-of-michigan">University of Michigan (PhD)</a> and <a href="#princeton">Princeton University (BA)</a>. I'm most excited in working on using ML for accelerating scientific and mathematical discovery. 
+<div class="home-main">
+<div class="intro">
+<p class="intro-lead">I'm most excited in working on using ML for accelerating scientific and mathematical discovery.</p>
+<p>Hi! I'm a research engineer at <a href="https://harmonic.fun/">Harmonic</a> working primarily on post-training and search algorithms. I have previously worked as a research fellow at <a href="#anthropic">Anthropic</a> on robotics red-teaming, a senior software engineer at <a href="#meta">Meta</a> on computer vision/graphics, and a software engineering intern at <a href="#waymo">Waymo</a> on importance sampling and studied at the <a href="#university-of-michigan">University of Michigan (PhD)</a> and <a href="#princeton">Princeton University (BA)</a>.</p>
+<p>I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, OpenCL, and Unity</b> and research experience in <b>uncertainty quantification, robust/convex optimization, rare-event detection, control theory, and PDE surrogate modeling</b>.</p>
+</div>
 
-I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, OpenCL, and Unity</b> and research experience in <b>uncertainty quantification, robust/convex optimization, rare-event detection, control theory, and PDE surrogate modeling</b>. 
+{% include home-contents.html %}
 
-<div class="timeline-section">
+
+<section class="part" id="experience">
+<h2 class="part-title">Experience <span class="num" aria-hidden="true">I</span></h2>
+
 <div class="timeline">
-<div class="timeline-item">
+<div class="timeline-item" id="harmonic">
   <div class="timeline-logo">
     <a href="https://harmonic.fun/" target="_blank" rel="noopener">
       <img src="{{ '/static/images/timeline/harmonic.png' | relative_url }}" alt="Harmonic logo" loading="lazy">
@@ -21,13 +32,13 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-content">
 <div class="timeline-heading">
-<span class="timeline-organization">Harmonic</span>
+<span class="timeline-organization"><a href="https://harmonic.fun/">Harmonic</a></span>
 <span class="timeline-duration"><strong>Jan 2026 – Present</strong></span>
 </div>
 <p class="timeline-role">Research Engineer</p>
 <ul class="timeline-description-list">
 <li>Running large-scale agentic post-training on 500+ GPUs with <a href="https://github.com/radixark/miles" target="_blank" rel="noopener">miles</a> (Megatron-LM training, SGLang rollouts) to train models that formally verify C and Verilog code in Lean, including building the environments and evals.</li>
-<li>Responsible for running and improving the stability of the expert-iteration training pipeline for the 100B+ parameter policy/value Monte Carlo graph search model in <a href="https://arxiv.org/abs/2510.01346" target="_blank" rel="noopener">Aristotle</a>.</li>
+<li>Responsible for running and improving the stability of the expert-iteration training pipeline for the 100B+ parameter policy/value Monte Carlo graph search model in <a href="https://auth.aristotle.harmonic.fun/" target="_blank" rel="noopener">Aristotle</a>.</li>
 </ul>
 </div>
 </div>
@@ -39,7 +50,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-content">
 <div class="timeline-heading">
-<span class="timeline-organization">Anthropic</span>
+<span class="timeline-organization"><a href="https://www.anthropic.com/">Anthropic</a></span>
 <span class="timeline-duration"><strong>Nov 2025 – Jan 2026</strong></span>
 </div>
 <p class="timeline-role">Research Engineer, AI Safety Fellowship</p>
@@ -56,11 +67,11 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-content">
 <div class="timeline-heading">
-<span class="timeline-organization">University of Michigan</span>
+<span class="timeline-organization"><a href="https://umich.edu/">University of Michigan</a></span>
 <span class="timeline-duration"><strong>Sep 2021 – Dec 2025</strong></span>
 </div>
 <p class="timeline-role">PhD in Statistics · <a class="timeline-mentor" href="https://ambujtewari.github.io/" rel="noopener" target="_blank">Ambuj Tewari</a></p>
-<p class="timeline-description">
+<div class="timeline-description">
           My research focuses during my PhD were on <a href="#uq_methods">principled uncertainty quantification</a>, <a href="#robust_decision_making">robust decision-making</a>, and <a href="#ai_for_science">AI for Science</a>. Given the importance of uncertainty in evaluating scientific hypotheses, my work primarily centered around one core question:
           <br/>
           <i class="timeline-question">
@@ -73,7 +84,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
           <li>Outstanding GSI Team Award (2022): Helped create the introductory <a href="https://www.ambujtewari.com/stats315-winter2022/">deep learning statistics course</a> </li>
           <li>NSF GRFP Honorable Mention (2020, 2022)</li>
           </ul>
-</p>
+</div>
 <div class="timeline-subitems">
 <div class="timeline-subitem" id="waymo">
   <div class="timeline-subitem-logo">
@@ -83,7 +94,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Waymo</span>
+<span class="timeline-subitem-organization"><a href="https://waymo.com/">Waymo</a></span>
 <span class="timeline-subitem-duration">Jun 2025 – Sep 2025</span>
 </div>
 <p class="timeline-subitem-role">Data Science PhD Intern, Simulations · <a class="timeline-mentor" href="https://amansinha.com/" rel="noopener" target="_blank">Aman Sinha</a></p>
@@ -100,7 +111,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Bose</span>
+<span class="timeline-subitem-organization"><a href="https://www.bose.com/">Bose</a></span>
 <span class="timeline-subitem-duration">Jan 2025 – Jun 2025</span>
 </div>
 <p class="timeline-subitem-role">Machine Learning Research Co-op · <a class="timeline-mentor" href="https://scholar.google.com/citations?user=wkPH71QAAAAJ&amp;hl=en" rel="noopener" target="_blank">Russell Izadi</a>, <a class="timeline-mentor" href="https://zangsir.github.io/" rel="noopener" target="_blank">Shuo Zhang</a></p>
@@ -120,11 +131,11 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-content">
 <div class="timeline-heading">
-<span class="timeline-organization">Meta</span>
+<span class="timeline-organization"><a href="https://www.meta.com/">Meta</a></span>
 <span class="timeline-duration"><strong>Jul 2018 – Sep 2021</strong></span>
 </div>
 <p class="timeline-role">Senior Software Engineer (IC5) · <a class="timeline-mentor" href="https://scholar.google.com/citations?user=hGJS1NkAAAAJ&amp;hl=en" rel="noopener" target="_blank">Albert Parra Pozo</a></p>
-<p class="timeline-description">
+<div class="timeline-description">
           At Facebook, I worked on a number of projects, generally in 3D rendering and reconstruction. Some highlights:
           <ul class="timeline-description-list">
 <li>Designed and implemented a novel real-time (72 FPS) dynamic object reconstruction algorithm for 300k+ vertex meshes in Unity HLSL/C# based on linear-blend skinning (LBS).</li>
@@ -132,7 +143,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
 <li>Implemented a gaze-correction model in PyTorch and optimized it via Qualcomm SNPE and QAT to run at 30 FPS on a Qualcomm SoC for Portal. Added PyTorch-JIT-to-Caffe2 translation for quantized nodes.</li>
 <li>Added distributed rendering with Docker, RabbitMQ, and Kubernetes to <a href="https://bkcabralwebsite.appspot.com/An-Integrated-6DoF-Video-Camera-and-System-Design.pdf">Manifold</a> camera (<a href="https://github.com/facebook/facebook360_dep/tree/main" rel="noopener" target="_blank">code</a>). Reduced depth estimation time by 30%.</li>
 </ul>
-</p>
+</div>
 </div>
 </div>
 <div class="timeline-item" id="princeton">
@@ -143,12 +154,12 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-content">
 <div class="timeline-heading">
-<span class="timeline-organization">Princeton University</span>
+<span class="timeline-organization"><a href="https://www.princeton.edu/">Princeton University</a></span>
 <span class="timeline-duration"><strong>Sep 2014 – May 2018</strong></span>
 </div>
 <p class="timeline-role">A.B. in Mathematics · <a class="timeline-mentor" href="https://www.cs.princeton.edu/~smattw/" rel="noopener" target="_blank">Matt Weinberg</a><br/>
         Certificates in Applications of Computing, Statistics &amp; ML</p>
-<p class="timeline-description">
+<div class="timeline-description">
           My interests over undergrad meandered through many areas. Some highlights:
           <ul class="timeline-description-list">
 <li>HyperLoop Pod Design [<a href="http://yashpatel5400.github.io/files/hyperloop.pdf">Project Report</a>]</li>
@@ -158,7 +169,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
 <li>Tesla Autopilot Analysis [<a href="http://yashpatel5400.github.io/files/tesla.pdf">Project Report</a>] </li>
 <li>Neural Branch Predictor [<a href="https://yashpatel5400.github.io/neuropath/">Website</a>] [<a href="https://github.com/yashpatel5400/neuropath/">Code</a>] </li>
 </ul>
-</p>
+</div>
 <div class="timeline-subitems">
 <div class="timeline-subitem">
   <div class="timeline-subitem-logo">
@@ -168,7 +179,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Polymarket</span>
+<span class="timeline-subitem-organization"><a href="https://polymarket.com/">Polymarket</a></span>
 <span class="timeline-subitem-duration">Jan 2018 – Jun 2018</span>
 </div>
 <p class="timeline-subitem-role">Early-Stage Developer · <a class="timeline-mentor" href="https://en.wikipedia.org/wiki/Shayne_Coplan" rel="noopener" target="_blank">Shayne Coplan</a></p>
@@ -185,7 +196,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Amazon</span>
+<span class="timeline-subitem-organization"><a href="https://www.amazon.com/">Amazon</a></span>
 <span class="timeline-subitem-duration">Jun 2017 – Aug 2017</span>
 </div>
 <p class="timeline-subitem-role">Software Engineering Intern</p>
@@ -202,7 +213,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">OpenLoop</span>
+<span class="timeline-subitem-organization"><a href="https://www.linkedin.com/company/openloop/about/">OpenLoop</a></span>
 <span class="timeline-subitem-duration">Jan 2015 – May 2016</span>
 </div>
 <p class="timeline-subitem-role">Co-founder &amp; Princeton University Lead</p>
@@ -219,7 +230,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Columbia University</span>
+<span class="timeline-subitem-organization"><a href="https://www.columbia.edu/">Columbia University</a></span>
 <span class="timeline-subitem-duration">May 2015 – Aug 2015</span>
 </div>
 <p class="timeline-subitem-role">Research Intern · <a class="timeline-mentor" href="https://abdulforsenate.com/" rel="noopener" target="_blank">Abdulrahmen El-Sayed</a></p>
@@ -236,7 +247,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Princeton Plasma Physics Lab</span>
+<span class="timeline-subitem-organization"><a href="https://www.pppl.gov/">Princeton Plasma Physics Lab</a></span>
 <span class="timeline-subitem-duration">Jun 2013 – Mar 2014</span>
 </div>
 <p class="timeline-subitem-role">Research Intern · <a class="timeline-mentor" href="https://www.princeton.edu/~idodin/" rel="noopener" target="_blank">Ilya Dodin</a></p>
@@ -253,7 +264,7 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
   </div>
 <div class="timeline-subitem-content">
 <div class="timeline-subitem-heading">
-<span class="timeline-subitem-organization">Rutgers University</span>
+<span class="timeline-subitem-organization"><a href="https://www.rutgers.edu/">Rutgers University</a></span>
 <span class="timeline-subitem-duration">Jun 2012 – Aug 2012</span>
 </div>
 <p class="timeline-subitem-role">Research Intern · <a class="timeline-mentor" href="https://sasn.rutgers.edu/michael-shiflett" target="_blank" rel="noopener">Michael Shiflett</a></p>
@@ -266,254 +277,203 @@ I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, Ope
 </div>
 </div>
 </div>
-</div>
-<h2 align="center" id="papers">
-  Selected Papers
-</h2>
+</section>
 
-* * *
+<section class="part" id="papers">
+<h2 class="part-title">Selected Papers <span class="num" aria-hidden="true">II</span></h2>
 
-My work has largely focused on developing methods with end-to-end statistical guarantees to create <b>reliable machine learning systems</b> and layering robust decision-making on top of such uncertainty estimates, especially for scientific applications. My projects largely split into three headings: <b>AI for Science</b>, <b>uncertainty quantification methodology</b>, and <b>robust decision-making</b>.
+<p class="part-intro">My work has largely focused on developing methods with end-to-end statistical guarantees to create <b>reliable machine learning systems</b> and layering robust decision-making on top of such uncertainty estimates, especially for scientific applications. My projects largely split into three headings: <b>AI for Science</b>, <b>uncertainty quantification methodology</b>, and <b>robust decision-making</b>.</p>
 
-<h3 align="left" id="ai_for_science">
-  AI for Science
-</h3>
+<h3 id="ai_for_science">AI for Science</h3>
 
-<h4 align="left">Operator learning and PDE surrogates</h4>
+<h4>Operator learning and PDE surrogates</h4>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/siam.png' | relative_url }}" alt="SIAM logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2602.08215" target="_blank" rel="noopener">Distribution-Free Robust Predict-Then-Optimize in Function Spaces</a><a class="paper-code-link" href="https://github.com/yashpatel5400/fpo" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>SIAM/ASA Journal on Uncertainty Quantification (JUQ), 2026 (to appear)</i><br/>
-    <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/siam.png' | relative_url }}" alt="SIAM logo">
+  <p class="entry-title"><a href="https://arxiv.org/abs/2602.08215" target="_blank" rel="noopener">Distribution-Free Robust Predict-Then-Optimize in Function Spaces</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/fpo" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">SIAM/ASA Journal on Uncertainty Quantification (JUQ), 2026 (to appear)</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/iclr.png' | relative_url }}" alt="ICLR logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/pdf/2505.17838" target="_blank" rel="noopener">Continuum Transformers Perform In-Context Learning by Operator Gradient Descent</a><a class="paper-code-link" href="https://github.com/yashpatel5400/opicl" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>International Conference on Learning Representations (ICLR), 2026</i><br/>
-    <b>Patel, Y.*</b>, Mishra, A.* (* equal contribution), Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/iclr.png' | relative_url }}" alt="ICLR logo">
+  <p class="entry-title"><a href="https://arxiv.org/pdf/2505.17838" target="_blank" rel="noopener">Continuum Transformers Perform In-Context Learning by Operator Gradient Descent</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/opicl" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">International Conference on Learning Representations (ICLR), 2026</p>
+  <p class="entry-authors"><b>Patel, Y.*</b>, Mishra, A.* (* equal contribution), Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2505.18288" target="_blank" rel="noopener">Operator Learning for Schrödinger Equation: Unitarity, Error Bounds, and Time Generalization</a><a class="paper-code-link" href="https://github.com/yashpatel5400/schrodinger_op" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>In Submission</i><br/>
-    <b>Patel, Y.*</b>, Subedi, U.* (* equal contribution), Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/iclr.png' | relative_url }}" alt="ICLR logo">
+  <p class="entry-title"><a href="https://arxiv.org/abs/2509.24814" target="_blank" rel="noopener">A Greedy PDE Router for Blending Neural Operators and Classical Methods</a> <span class="entry-link">(<a href="https://github.com/srayan00/greedy-hybrid-pde" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">International Conference on Learning Representations (ICLR), 2027</p>
+  <p class="entry-authors">Rayan, S., <b>Patel, Y.</b>, Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2509.24814" target="_blank" rel="noopener">A Greedy PDE Router for Blending Neural Operators and Classical Methods</a><a class="paper-code-link" href="https://github.com/srayan00/greedy-hybrid-pde" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>In Submission</i><br/>
-    Rayan, S., <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
+  <p class="entry-title"><a href="https://arxiv.org/abs/2505.18288" target="_blank" rel="noopener">Operator Learning for Schrödinger Equation: Unitarity, Error Bounds, and Time Generalization</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/schrodinger_op" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">In Submission</p>
+  <p class="entry-authors"><b>Patel, Y.*</b>, Subedi, U.* (* equal contribution), Tewari, A.</p>
 </div>
 
-<h3 align="left" id="uq_methods">
-  Uncertainty Quantification Methodology
-</h3>
+<h3 id="uq_methods">Uncertainty Quantification Methodology</h3>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://arxiv.org/abs/2405.16246" target="_blank" rel="noopener">Conformal Prediction for Ensembles: Improving Efficiency via Score-Based Aggregation</a><a class="paper-code-link" href="https://github.com/yashpatel5400/fusioncp" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Conformal_Prediction_for_Ensembles_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>Neural Information Processing Systems (NeurIPS), 2025</i><br/>
-    Rivera, E.O.* , <b>Patel, Y.*</b> (* equal contribution), Tewari, A.<br/>
-  </div>
-  <a class="paper-video" href="https://www.youtube.com/watch?v=LcVYOBEY86M" aria-label="Watch Conformal Prediction for Ensembles talk">
-    <img src="https://img.youtube.com/vi/LcVYOBEY86M/hqdefault.jpg" alt="Conformal Prediction for Ensembles video thumbnail">
-  </a>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  <p class="entry-title"><a href="https://arxiv.org/abs/2405.16246" target="_blank" rel="noopener">Conformal Prediction for Ensembles: Improving Efficiency via Score-Based Aggregation</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/fusioncp" target="_blank" rel="noopener">code</a>)</span> <span class="entry-link">(<a href="{{ '/static/files/posters/Conformal_Prediction_for_Ensembles_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">poster</a>)</span></p>
+  <p class="entry-venue">Neural Information Processing Systems (NeurIPS), 2025</p>
+  <p class="entry-authors">Rivera, E.O.* , <b>Patel, Y.*</b> (* equal contribution), Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://proceedings.mlr.press/v235/patel24a.html" target="_blank" rel="noopener">Variational Inference with Coverage Guarantees in Simulation-Based Inference</a><a class="paper-code-link" href="https://github.com/yashpatel5400/canvi" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>International Conference on Machine Learning (ICML), 2024</i><br/>
-    <b>Patel, Y.</b>, McNamara, D., Loper, J., Regier, J., Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
+  <p class="entry-title"><a href="https://proceedings.mlr.press/v235/patel24a.html" target="_blank" rel="noopener">Variational Inference with Coverage Guarantees in Simulation-Based Inference</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/canvi" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">International Conference on Machine Learning (ICML), 2024</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, McNamara, D., Loper, J., Regier, J., Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
-  </div>
-  <div class="paper-body">
-    <b>Goldilocks: Optimal Importance Sampling with Constraints for Rate Estimation</b><br/>
-    <i>In Submission</i><br/>
-    <b>Patel, Y.</b>, Sinha, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/arxiv.png' | relative_url }}" alt="arXiv logo">
+  <p class="entry-title">Goldilocks: Optimal Importance Sampling with Constraints for Rate Estimation</p>
+  <p class="entry-venue">In Submission</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Sinha, A.</p>
 </div>
 
-<h3 align="left" id="robust_decision_making">
-  Robust Decision-Making
-</h3>
+<h3 id="robust_decision_making">Robust Decision-Making</h3>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/aistats.png' | relative_url }}" alt="AISTATS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://proceedings.mlr.press/v238/patel24a.html" target="_blank" rel="noopener">Conformal Contextual Robust Optimization</a><a class="paper-code-link" href="https://github.com/yashpatel5400/csi" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Conformal_Contextual_Robust_Optimization_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>International Conference on Artificial Intelligence and Statistics (AISTATS), 2024 (<b>Oral</b>)</i><br/>
-    <b>Patel, Y.</b>, Rayan, S., Tewari, A.<br/>
-  </div>
-  <a class="paper-video" href="https://www.youtube.com/watch?v=EYgh6XcLpA0" aria-label="Watch Conformal Contextual Robust Optimization talk">
-    <img src="https://img.youtube.com/vi/EYgh6XcLpA0/hqdefault.jpg" alt="Conformal Contextual Robust Optimization video thumbnail">
-  </a>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/aistats.png' | relative_url }}" alt="AISTATS logo">
+  <p class="entry-title"><a href="https://proceedings.mlr.press/v238/patel24a.html" target="_blank" rel="noopener">Conformal Contextual Robust Optimization</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/csi" target="_blank" rel="noopener">code</a>)</span> <span class="entry-link">(<a href="{{ '/static/files/posters/Conformal_Contextual_Robust_Optimization_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">poster</a>)</span></p>
+  <p class="entry-venue">International Conference on Artificial Intelligence and Statistics (AISTATS), 2024 (<b>Oral</b>)</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Rayan, S., Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/aistats.png' | relative_url }}" alt="AISTATS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://proceedings.mlr.press/v300/patel26b.html" target="_blank" rel="noopener">Conformal Robust Control of Linear Systems</a><a class="paper-code-link" href="https://github.com/yashpatel5400/crc" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>International Conference on Artificial Intelligence and Statistics (AISTATS), 2026</i><br/>
-    <b>Patel, Y.</b>, Rayan, S., Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/aistats.png' | relative_url }}" alt="AISTATS logo">
+  <p class="entry-title"><a href="https://proceedings.mlr.press/v300/patel26b.html" target="_blank" rel="noopener">Conformal Robust Control of Linear Systems</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/crc" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">International Conference on Artificial Intelligence and Statistics (AISTATS), 2026</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Rayan, S., Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://openreview.net/pdf?id=WavglEUVTR" target="_blank" rel="noopener">Non-Parametric Conformal Distributionally Robust Optimization</a></b><br/>
-    <i>ICML Workshop on Structured Probabilistic Inference &amp; Generative Modeling, 2024</i><br/>
-    <b>Patel, Y.</b>, Cao, G., Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
+  <p class="entry-title"><a href="https://openreview.net/pdf?id=WavglEUVTR" target="_blank" rel="noopener">Non-Parametric Conformal Distributionally Robust Optimization</a></p>
+  <p class="entry-venue">ICML Workshop on Structured Probabilistic Inference &amp; Generative Modeling, 2024</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Cao, G., Tewari, A.</p>
 </div>
 
-<h3 align="left" id="scientific_inference">
-  Inference from Scientific Measurements
-</h3>
+<h3 id="scientific_inference">Inference from Scientific Measurements</h3>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/acs.png' | relative_url }}" alt="ACS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://doi.org/10.1021/acsmeasuresciau.6c00002" target="_blank" rel="noopener">Improved Microplastic Identification from Simultaneously Collected Photothermal Infrared and Raman Spectra Using Multiview Conformal Prediction</a></b><br/>
-    <i>ACS Measurement Science Au, 2026</i><br/>
-    Parham, R.L., Ochoa Rivera, E., Ayala, A.M., Clough, M.E., <b>Patel, Y.</b>, McNeil, A.J., Tewari, A., Ault, A.P.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/acs.png' | relative_url }}" alt="ACS logo">
+  <p class="entry-title"><a href="https://doi.org/10.1021/acsmeasuresciau.6c00002" target="_blank" rel="noopener">Improved Microplastic Identification from Simultaneously Collected Photothermal Infrared and Raman Spectra Using Multiview Conformal Prediction</a></p>
+  <p class="entry-venue">ACS Measurement Science Au, 2026</p>
+  <p class="entry-authors">Parham, R.L., Ochoa Rivera, E., Ayala, A.M., Clough, M.E., <b>Patel, Y.</b>, McNeil, A.J., Tewari, A., Ault, A.P.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a><a class="paper-code-link" href="https://github.com/yashpatel5400/galgen" target="_blank" rel="noopener">[Code]</a></b><br/>
-    <i>ICML Machine Learning for Astrophysics Workshop, 2023</i><br/>
-    Li, Y., Xue, Z., <b>Patel, Y.</b>, Regier, J.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/icml.png' | relative_url }}" alt="ICML logo">
+  <p class="entry-title"><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/galgen" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-venue">ICML Machine Learning for Astrophysics Workshop, 2023</p>
+  <p class="entry-authors">Li, Y., Xue, Z., <b>Patel, Y.</b>, Regier, J.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://www.mlsb.io/papers_2022/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments.pdf" target="_blank" rel="noopener">RL Boltzmann Generators for Conformer Generation in Data-Sparse Environments</a><a class="paper-code-link" href="https://github.com/yashpatel5400/clean_idp_rl" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>NeurIPS Machine Learning in Structural Biology (MLSB) Workshop, 2022</i><br/>
-    <b>Patel, Y.</b>, Tewari, A.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  <p class="entry-title"><a href="https://www.mlsb.io/papers_2022/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments.pdf" target="_blank" rel="noopener">RL Boltzmann Generators for Conformer Generation in Data-Sparse Environments</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/clean_idp_rl" target="_blank" rel="noopener">code</a>)</span> <span class="entry-link">(<a href="{{ '/static/files/posters/RL_Boltzmann_Generators_for_Conformer_Generation_in_Data_Sparse_Environments_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">poster</a>)</span></p>
+  <p class="entry-venue">NeurIPS Machine Learning in Structural Biology (MLSB) Workshop, 2022</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Tewari, A.</p>
 </div>
 
-<div class="paper-entry">
-  <div class="paper-logo">
-    <img src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  </div>
-  <div class="paper-body">
-    <b><a href="https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_155.pdf" target="_blank" rel="noopener">Scalable Bayesian Inference for Finding Strong Gravitational Lenses</a><a class="paper-code-link" href="https://github.com/prob-ml/bliss" target="_blank" rel="noopener">[Code]</a><a class="paper-code-link" href="{{ '/static/files/posters/Scalable_Bayesian_Inference_for_Finding_Strong_Gravitational_Lenses_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">[Poster]</a></b><br/>
-    <i>NeurIPS Machine Learning and the Physical Sciences Workshop, 2022</i><br/>
-    <b>Patel, Y.</b>, Regier, J.<br/>
-  </div>
+<div class="entry-block has-logo">
+  <img class="logo" src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
+  <p class="entry-title"><a href="https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_155.pdf" target="_blank" rel="noopener">Scalable Bayesian Inference for Finding Strong Gravitational Lenses</a> <span class="entry-link">(<a href="https://github.com/prob-ml/bliss" target="_blank" rel="noopener">code</a>)</span> <span class="entry-link">(<a href="{{ '/static/files/posters/Scalable_Bayesian_Inference_for_Finding_Strong_Gravitational_Lenses_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">poster</a>)</span></p>
+  <p class="entry-venue">NeurIPS Machine Learning and the Physical Sciences Workshop, 2022</p>
+  <p class="entry-authors"><b>Patel, Y.</b>, Regier, J.</p>
 </div>
 
-<h3 align="left" id="ai_for_science">
-  Patents
-</h3>
-<b>Importance Sampling and Rate Estimation in Large-Scale Computer Systems</b><br/>
-<i>US Patent App., Patent Pending, 2026</i><br/>
-A Sinha, P Khandelwal, G Wang, I Lemhadri, R Luger, <b>Y Patel</b>, E Christophe.<br/>
-<br/>
-<b><a href="https://patents.google.com/patent/US20220413433A1/en" target="_blank" rel="noopener">Holographic Calling for Artificial Reality</a></b><br/>
-<i>US Patent App. 17/360,693</i><br/>
-AP Pozo, J Virskus, G Venkatesh, K Li, SC Chen, A Kumar, R Ranjan, BK Cabral, SA Johnson, W Ye, MA Snower, <b>Y Patel</b>.<br/>
+</section>
 
----
+<section class="part" id="patents">
+<h2 class="part-title">Patents <span class="num" aria-hidden="true">III</span></h2>
 
-<h2 align="center" id="mentoring">
-  Mentoring
-</h2>
-
-During my PhD, I have also had the opportunity to mentor the following fantastic undergraduate and master's students on their theses and research projects.
-
-<b>[Guyang (Kevin) Cao](https://guyangcao.github.io/)</b> (<b><u>Next step:</u></b> Ph.D. in Computer Science at University of Wisconsin-Madison)<br/>
-<i>[Honors Thesis](https://www.ambujtewari.com/theses/Kevin_Cao_Undergraduate_Thesis_2024.pdf), 2023-24</i><br/>
-<i>Undergraduate Research Program in Statistics, 2023</i><br/> 
-[Non-parametric Conformal Distributionally Robust Optimization](https://openreview.net/pdf?id=WavglEUVTR)<br/>
-<b>[Zhiwei Xue](https://www.linkedin.com/in/zhiwei-xue-280b84256/)</b> (<b><u>Next step:</u></b> Ph.D. in Computer Science at National University of Singapore)<br/>
-<i>Undergraduate Research Program in Statistics, 2023</i><br/> 
-[Diffusion Models for Probabilistic Deconvolution of Galaxy Images](https://arxiv.org/pdf/2307.11122)<br/>
-<b>[Yuhang Li](https://www.linkedin.com/in/yuhang-li-/)</b> (<b><u>Next step:</u></b> Master's in Computer Science at University of Illinois, Urbana-Champaigna)<br/>
-<i>Undergraduate Research Program in Statistics, 2023</i><br/> 
-[Diffusion Models for Probabilistic Deconvolution of Galaxy Images](https://arxiv.org/pdf/2307.11122)<br/>
-<b>[Zhong Zheng](https://www.linkedin.com/in/zhongzheng1999/)</b> (<b><u>Next step:</u></b> Master's in Computational Data Science at Carnegie Mellon University)<br/>
-<i>Undergraduate Research Program in Statistics, 2023</i><br/> 
-Atomic Maps Reconstruction for Cryo-EM Data with Continuous Heterogeneity<br/>
-
-* * *
-
-<h2 align="center" id="projects">
-  Highlighted Projects
-</h2>
-
-Outside of my formal research projects, I still enjoy spinning up miscellaneous coding projects. Here are some highlights.
-
-<div class="paper-entry">
-  <div class="paper-body">
-    <b><a href="https://yashpatel5400.github.io/intertect/" target="_blank" rel="noopener">Intertect: Learn Computer Architecture</a><a class="paper-code-link" href="https://github.com/yashpatel5400/intertect" target="_blank" rel="noopener">[Code]</a></b><br/>
-    Interactive exercises that guide you through building a MIPS processor in JavaScript, accessible to all technical backgrounds.<br/>
-  </div>
-  <a class="paper-video" href="https://yashpatel5400.github.io/intertect/" aria-label="Try Intertect">
-    <img src="{{ '/static/images/intertect-thumbnail.png' | relative_url }}" alt="Intertect screenshot">
-  </a>
+<div class="entry-block">
+  <p class="entry-title">Importance Sampling and Rate Estimation in Large-Scale Computer Systems</p>
+  <p class="entry-venue">US Patent App., Patent Pending, 2026</p>
+  <p class="entry-authors">A Sinha, P Khandelwal, G Wang, I Lemhadri, R Luger, <b>Y Patel</b>, E Christophe.</p>
 </div>
-<b><a href="https://ypatel.io/files/winograd.pdf" target="_blank" rel="noopener">Winograd Neural Operators</a><a class="paper-code-link" href="https://github.com/yashpatel5400/mcufno/" target="_blank" rel="noopener">[Code]</a></b><br/>
-<b><a href="http://yashpatel5400.github.io/files/light_transport_mis.pdf" target="_blank" rel="noopener">Multiple Importance Sampling in Light Transport</a><a class="paper-code-link" href="https://github.com/yashpatel5400/raytrace-montecarlo" target="_blank" rel="noopener">[Code]</a></b> <br/>
-<b><a href="https://github.com/yashpatel5400/agoric-sdk/commit/99fe4a4da207372cd70a6ec291dc36002974484f" target="_blank" rel="noopener">Chainlink Price Aggregation for Agoric</a><a class="paper-code-link" href="https://github.com/yashpatel5400/agoric-sdk/commit/99fe4a4da207372cd70a6ec291dc36002974484f" target="_blank" rel="noopener">[Code]</a></b> <br/>
 
-* * *
+<div class="entry-block">
+  <p class="entry-title"><a href="https://patents.google.com/patent/US20220413433A1/en" target="_blank" rel="noopener">Holographic Calling for Artificial Reality</a></p>
+  <p class="entry-venue">US Patent App. 17/360,693</p>
+  <p class="entry-authors">AP Pozo, J Virskus, G Venkatesh, K Li, SC Chen, A Kumar, R Ranjan, BK Cabral, SA Johnson, W Ye, MA Snower, <b>Y Patel</b>.</p>
+</div>
+</section>
 
-<h2 align="center" id="projects">
-  Miscellaneous
-</h2>
+<section class="part" id="mentoring">
+<h2 class="part-title">Mentoring <span class="num" aria-hidden="true">IV</span></h2>
 
-Outside of research and programming, I really enjoy [reading](https://www.goodreads.com/user/show/83094203-yash-patel), <a href="{{ '/blog/' | relative_url }}">writing</a>, and lifting! Here are my current numbers (and slightly outdated videos):
+<p class="part-intro">During my PhD, I have also had the opportunity to mentor the following fantastic undergraduate and master's students on their theses and research projects.</p>
+
+<div class="entry-block">
+  <p class="entry-title"><a href="https://guyangcao.github.io/" target="_blank" rel="noopener">Guyang (Kevin) Cao</a></p>
+  <p class="entry-authors">Next step: Ph.D. in Computer Science at University of Wisconsin-Madison</p>
+  <p class="entry-venue"><a href="https://www.ambujtewari.com/theses/Kevin_Cao_Undergraduate_Thesis_2024.pdf" target="_blank" rel="noopener">Honors Thesis</a>, 2023-24</p>
+  <p class="entry-venue">Undergraduate Research Program in Statistics, 2023</p>
+  <p class="entry-authors"><a href="https://openreview.net/pdf?id=WavglEUVTR" target="_blank" rel="noopener">Non-parametric Conformal Distributionally Robust Optimization</a></p>
+</div>
+
+<div class="entry-block">
+  <p class="entry-title"><a href="https://www.linkedin.com/in/zhiwei-xue-280b84256/" target="_blank" rel="noopener">Zhiwei Xue</a></p>
+  <p class="entry-authors">Next step: Ph.D. in Computer Science at National University of Singapore</p>
+  <p class="entry-venue">Undergraduate Research Program in Statistics, 2023</p>
+  <p class="entry-authors"><a href="https://arxiv.org/pdf/2307.11122" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a></p>
+</div>
+
+<div class="entry-block">
+  <p class="entry-title"><a href="https://www.linkedin.com/in/yuhang-li-/" target="_blank" rel="noopener">Yuhang Li</a></p>
+  <p class="entry-authors">Next step: Master's in Computer Science at University of Illinois, Urbana-Champaign</p>
+  <p class="entry-venue">Undergraduate Research Program in Statistics, 2023</p>
+  <p class="entry-authors"><a href="https://arxiv.org/pdf/2307.11122" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a></p>
+</div>
+
+<div class="entry-block">
+  <p class="entry-title"><a href="https://www.linkedin.com/in/zhongzheng1999/" target="_blank" rel="noopener">Zhong Zheng</a></p>
+  <p class="entry-authors">Next step: Master's in Computational Data Science at Carnegie Mellon University</p>
+  <p class="entry-venue">Undergraduate Research Program in Statistics, 2023</p>
+  <p class="entry-authors">Atomic Maps Reconstruction for Cryo-EM Data with Continuous Heterogeneity</p>
+</div>
+</section>
+
+<section class="part" id="projects">
+<h2 class="part-title">Highlighted Projects <span class="num" aria-hidden="true">V</span></h2>
+
+<p class="part-intro">Outside of my formal research projects, I still enjoy spinning up miscellaneous coding projects. Here are some highlights.</p>
+
+<div class="entry-block">
+  <div class="entry-head"><p class="entry-title"><a href="https://yashpatel5400.github.io/intertect/" target="_blank" rel="noopener">Intertect: Learn Computer Architecture</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/intertect" target="_blank" rel="noopener">code</a>)</span></p><span class="entry-date">Aug 2018 – Nov 2018</span></div>
+  <p class="entry-authors">Interactive exercises that guide you through building a MIPS processor in JavaScript, accessible to all technical backgrounds.</p>
+</div>
+
+<div class="entry-block">
+  <div class="entry-head"><p class="entry-title"><a href="https://ypatel.io/files/winograd.pdf" target="_blank" rel="noopener">Winograd Neural Operators</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/mcufno/" target="_blank" rel="noopener">code</a>)</span></p><span class="entry-date">Mar 2024 – Apr 2024</span></div>
+  <p class="entry-authors">Uses Winograd convolutions to compute the kernel integral in neural operators efficiently enough for edge devices, running roughly 33% faster than FFT-based alternatives on PDE benchmarks.</p>
+</div>
+
+<div class="entry-block">
+  <div class="entry-head"><p class="entry-title"><a href="http://yashpatel5400.github.io/files/light_transport_mis.pdf" target="_blank" rel="noopener">Multiple Importance Sampling in Light Transport</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/raytrace-montecarlo" target="_blank" rel="noopener">code</a>)</span></p><span class="entry-date">Oct 2021 – Jan 2022</span></div>
+  <p class="entry-authors">Implements multiple importance sampling for light transport in a C++ ray tracer, with a brief theoretical look at Metropolis MCMC techniques.</p>
+</div>
+
+<div class="entry-block">
+  <div class="entry-head"><p class="entry-title"><a href="https://github.com/yashpatel5400/agoric-sdk/commit/99fe4a4da207372cd70a6ec291dc36002974484f" target="_blank" rel="noopener">Chainlink Price Aggregation for Agoric</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/agoric-sdk/commit/99fe4a4da207372cd70a6ec291dc36002974484f" target="_blank" rel="noopener">code</a>)</span></p><span class="entry-date">Aug 2021</span></div>
+</div>
+</section>
+
+<section class="part" id="miscellaneous">
+<h2 class="part-title">Miscellaneous <span class="num" aria-hidden="true">VI</span></h2>
+
+<p class="part-intro">Outside of research and programming, I really enjoy <a href="https://www.goodreads.com/user/show/83094203-yash-patel" target="_blank" rel="noopener">reading</a>, <a href="{{ '/blog/' | relative_url }}">writing</a>, and lifting! Here are my current numbers (and slightly outdated videos):</p>
 
 <div class="lifting-stats">
 <div class="lift-card">
@@ -551,5 +511,9 @@ Outside of research and programming, I really enjoy [reading](https://www.goodre
 </div>
 <div class="lift-label">Pull-up</div>
 </a>
+</div>
+</div>
+</section>
+
 </div>
 </div>
