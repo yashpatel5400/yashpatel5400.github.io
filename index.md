@@ -12,8 +12,8 @@ title: Yash Patel
 
 <div class="home-main">
 <div class="intro">
-<p class="intro-lead">I'm most excited in working on using ML for accelerating scientific and mathematical discovery.</p>
-<p>Hi! I'm a research engineer at <a href="https://harmonic.fun/">Harmonic</a> working primarily on post-training and search algorithms. I have previously worked as a research fellow at <a href="#anthropic">Anthropic</a> on robotics red-teaming, a senior software engineer at <a href="#meta">Meta</a> on computer vision/graphics, and a software engineering intern at <a href="#waymo">Waymo</a> on importance sampling and studied at the <a href="#university-of-michigan">University of Michigan (PhD)</a> and <a href="#princeton">Princeton University (BA)</a>.</p>
+<p class="intro-lead">I'm most excited about using ML to accelerate scientific and mathematical discovery.</p>
+<p>Hi! I'm a research engineer at <a href="https://harmonic.fun/">Harmonic</a> working primarily on post-training and search algorithms. I have previously worked as a research fellow at <a href="#anthropic">Anthropic</a> on robotics red-teaming, a senior software engineer at <a href="#meta">Meta</a> on computer vision/graphics, and a software engineering intern at <a href="#waymo">Waymo</a> on importance sampling. I studied uncertainty quantification, robust decision-making, and AI for Science (PDE surrogate models) at the <a href="#university-of-michigan">University of Michigan (PhD)</a> and math &amp; CS at <a href="#princeton">Princeton University (BA)</a>.</p>
 <p>I have significant coding experience in <b>C++, Python/PyTorch, OpenGL/GLSL, OpenCL, and Unity</b> and research experience in <b>uncertainty quantification, robust/convex optimization, rare-event detection, control theory, and PDE surrogate modeling</b>.</p>
 </div>
 
