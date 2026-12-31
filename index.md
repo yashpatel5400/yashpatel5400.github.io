@@ -405,8 +405,8 @@ title: Yash Patel
 </div>
 
 <div class="entry-block">
-  <p class="entry-title"><a href="https://patents.google.com/patent/US20220413433A1/en" target="_blank" rel="noopener">Holographic Calling for Artificial Reality</a></p>
-  <p class="entry-venue">US Patent App. 17/360,693</p>
+  <p class="entry-title"><a href="https://patents.google.com/patent/US12099327B2/en" target="_blank" rel="noopener">Holographic Calling for Artificial Reality</a></p>
+  <p class="entry-venue">US Patents 11,461,962 (2022) and 12,099,327 (2024)</p>
   <p class="entry-authors">AP Pozo, J Virskus, G Venkatesh, K Li, SC Chen, A Kumar, R Ranjan, BK Cabral, SA Johnson, W Ye, MA Snower, <b>Y Patel</b>.</p>
 </div>
 </section>
