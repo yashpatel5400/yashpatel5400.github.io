@@ -37,9 +37,9 @@ title: Yash Patel
 </div>
 <p class="timeline-role">Research Engineer</p>
 <ul class="timeline-description-list">
-<li>Building RL environments and evals for formally verifying C, Verilog, and Rust programs in Lean.</li>
-<li>Running large-scale (1000+ GPU) agentic post-training on these environments with <a href="https://github.com/radixark/miles" target="_blank" rel="noopener">miles</a> (Megatron-LM training, SGLang rollouts).</li>
-<li>Responsible for running and improving the stability of the expert-iteration training pipeline for the 100B+ parameter policy/value Monte Carlo graph search model in <a href="https://auth.aristotle.harmonic.fun/" target="_blank" rel="noopener">Aristotle</a>.</li>
+<li>Built RL environments and evals for formally verifying C, Verilog, and Rust programs in Lean.</li>
+<li>Ran large-scale (1000+ GPU) agentic post-training on these environments with <a href="https://github.com/radixark/miles" target="_blank" rel="noopener">miles</a> (Megatron-LM training, SGLang rollouts).</li>
+<li>Ran and improved the stability of the expert-iteration training pipeline for the 100B+ parameter policy/value Monte Carlo graph search model in <a href="https://auth.aristotle.harmonic.fun/" target="_blank" rel="noopener">Aristotle</a>.</li>
 </ul>
 </div>
 </div>
