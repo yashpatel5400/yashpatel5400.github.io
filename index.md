@@ -13,7 +13,7 @@ title: Yash Patel
 <div class="home-main">
 <div class="intro">
 <p class="intro-lead">I'm most excited about using ML to accelerate scientific and mathematical discovery.</p>
-<p>Hi! I'm a research engineer at <a href="https://harmonic.fun/">Harmonic</a> working primarily on post-training and search algorithms. I have previously worked as a research fellow at <a href="#anthropic">Anthropic</a> on robotics red-teaming, a senior software engineer at <a href="#meta">Meta</a> on computer vision/graphics (including <a href="#patents">patented</a> work on holographic calling), and a software engineering intern at <a href="#waymo">Waymo</a> on importance sampling. I studied uncertainty quantification, robust decision-making, and AI for Science (PDE surrogate models) at the <a href="#university-of-michigan">University of Michigan (PhD)</a> and math &amp; CS at <a href="#princeton">Princeton University (BA)</a>.</p>
+<p>Hi! I'm a research engineer at <a href="https://harmonic.fun/">Harmonic</a> working primarily on post-training and search algorithms. I have previously worked as a research fellow at <a href="#anthropic">Anthropic</a> on robotics red-teaming, a senior software engineer at <a href="#meta">Meta</a> on computer vision/graphics (including <a href="#patents">patented</a> work on holographic calling), and a Software Engineering PhD intern at <a href="#waymo">Waymo</a> on importance sampling. I studied uncertainty quantification, robust decision-making, and AI for Science (PDE surrogate models) at the <a href="#university-of-michigan">University of Michigan (PhD)</a> and math &amp; CS at <a href="#princeton">Princeton University (BA)</a>.</p>
 <p>I have significant coding experience in C++, Python/PyTorch, OpenGL/GLSL, OpenCL, and Unity and research experience in <a href="#ai_for_science">PDE surrogate modeling</a>, <a href="#uq_methods">uncertainty quantification</a>, <a href="#robust_decision_making">robust/convex optimization</a>, <a href="#waymo">rare-event detection</a>, and <a href="https://proceedings.mlr.press/v300/patel26b.html" target="_blank" rel="noopener">control theory</a>.</p>
 </div>
 
@@ -98,7 +98,7 @@ title: Yash Patel
 <span class="timeline-subitem-organization"><a href="https://waymo.com/">Waymo</a></span>
 <span class="timeline-subitem-duration">Jun 2025 – Sep 2025</span>
 </div>
-<p class="timeline-subitem-role">Data Science PhD Intern, Simulations · <a class="timeline-mentor" href="https://amansinha.com/" rel="noopener" target="_blank">Aman Sinha</a></p>
+<p class="timeline-subitem-role">Software Engineering PhD Intern, Simulations · <a class="timeline-mentor" href="https://amansinha.com/" rel="noopener" target="_blank">Aman Sinha</a></p>
 <p class="timeline-subitem-note">
                 Implemented an ADMM-based distributed convex optimization algorithm in C++ for importance sampling of rare events, achieving a 20x speedup in the eval pipeline.
               </p>
