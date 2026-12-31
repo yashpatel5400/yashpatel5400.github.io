@@ -37,7 +37,8 @@ title: Yash Patel
 </div>
 <p class="timeline-role">Research Engineer</p>
 <ul class="timeline-description-list">
-<li>Running large-scale agentic post-training on 500+ GPUs with <a href="https://github.com/radixark/miles" target="_blank" rel="noopener">miles</a> (Megatron-LM training, SGLang rollouts) to train models that formally verify C and Verilog code in Lean, including building the environments and evals.</li>
+<li>Building RL environments and evals for formally verifying C, Verilog, and Rust programs in Lean.</li>
+<li>Running large-scale (1000+ GPU) agentic post-training on these environments with <a href="https://github.com/radixark/miles" target="_blank" rel="noopener">miles</a> (Megatron-LM training, SGLang rollouts).</li>
 <li>Responsible for running and improving the stability of the expert-iteration training pipeline for the 100B+ parameter policy/value Monte Carlo graph search model in <a href="https://auth.aristotle.harmonic.fun/" target="_blank" rel="noopener">Aristotle</a>.</li>
 </ul>
 </div>
@@ -282,7 +283,7 @@ title: Yash Patel
 <section class="part" id="papers">
 <h2 class="part-title">Selected Papers <span class="num" aria-hidden="true">II</span></h2>
 
-<p class="part-intro">My work has largely focused on developing methods with end-to-end statistical guarantees to create <b>reliable machine learning systems</b> and layering robust decision-making on top of such uncertainty estimates, especially for scientific applications. My projects largely split into three headings: <b>AI for Science</b>, <b>uncertainty quantification methodology</b>, and <b>robust decision-making</b>.</p>
+<p class="part-intro">My work has largely focused on developing methods with end-to-end statistical guarantees to create reliable machine learning systems and layering robust decision-making on top of such uncertainty estimates, especially for scientific applications. My projects largely split into three headings: <a href="#ai_for_science">AI for Science</a>, <a href="#uq_methods">uncertainty quantification methodology</a>, and <a href="#robust_decision_making">robust decision-making</a>.</p>
 
 <h3 id="ai_for_science">AI for Science</h3>
 
