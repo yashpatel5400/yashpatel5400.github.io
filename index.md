@@ -234,7 +234,7 @@ title: Yash Patel
 <span class="timeline-subitem-organization"><a href="https://www.columbia.edu/">Columbia University</a></span>
 <span class="timeline-subitem-duration">May 2015 – Aug 2015</span>
 </div>
-<p class="timeline-subitem-role">Research Intern · <a class="timeline-mentor" href="https://abdulforsenate.com/" rel="noopener" target="_blank">Abdulrahmen El-Sayed</a></p>
+<p class="timeline-subitem-role">Research Intern · <a class="timeline-mentor" href="https://abdulforsenate.com/" rel="noopener" target="_blank">Abdulrahman El-Sayed</a></p>
 <p class="timeline-subitem-note">
                 Developed and simulated agent-based models of self-efficacy dynamics for sexual minority populations enrolled in exercise coach programs (<a href="https://github.com/yashpatel5400/SexualEqualityABM" rel="noopener" target="_blank">code</a>).
               </p>
