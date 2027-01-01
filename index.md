@@ -298,7 +298,7 @@ title: Yash Patel
 
 <div class="entry-block has-logo">
   <img class="logo" src="{{ '/static/images/logos/iclr.png' | relative_url }}" alt="ICLR logo">
-  <p class="entry-title"><a href="https://arxiv.org/pdf/2505.17838" target="_blank" rel="noopener">Continuum Transformers Perform In-Context Learning by Operator Gradient Descent</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/opicl" target="_blank" rel="noopener">code</a>)</span></p>
+  <p class="entry-title"><a href="https://openreview.net/forum?id=X63V2CWjj3" target="_blank" rel="noopener">Continuum Transformers Perform In-Context Learning by Operator Gradient Descent</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/opicl" target="_blank" rel="noopener">code</a>)</span></p>
   <p class="entry-venue">International Conference on Learning Representations (ICLR), 2026</p>
   <p class="entry-authors"><b>Patel, Y.*</b>, Mishra, A.* (* equal contribution), Tewari, A.</p>
 </div>
@@ -321,7 +321,7 @@ title: Yash Patel
 
 <div class="entry-block has-logo">
   <img class="logo" src="{{ '/static/images/logos/neurips.png' | relative_url }}" alt="NeurIPS logo">
-  <p class="entry-title"><a href="https://arxiv.org/abs/2405.16246" target="_blank" rel="noopener">Conformal Prediction for Ensembles: Improving Efficiency via Score-Based Aggregation</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/fusioncp" target="_blank" rel="noopener">code</a>)</span> <span class="entry-link">(<a href="{{ '/static/files/posters/Conformal_Prediction_for_Ensembles_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">poster</a>)</span></p>
+  <p class="entry-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/fc1dce23e0ba01d3b691789cfd4f65c3-Abstract-Conference.html" target="_blank" rel="noopener">Conformal Prediction for Ensembles: Improving Efficiency via Score-Based Aggregation</a> <span class="entry-link">(<a href="https://github.com/yashpatel5400/fusioncp" target="_blank" rel="noopener">code</a>)</span> <span class="entry-link">(<a href="{{ '/static/files/posters/Conformal_Prediction_for_Ensembles_Poster.pdf' | relative_url }}" target="_blank" rel="noopener">poster</a>)</span></p>
   <p class="entry-venue">Neural Information Processing Systems (NeurIPS), 2025</p>
   <p class="entry-authors">Rivera, E.O.* , <b>Patel, Y.*</b> (* equal contribution), Tewari, A.</p>
 </div>
@@ -428,14 +428,14 @@ title: Yash Patel
   <p class="entry-title"><a href="https://www.linkedin.com/in/zhiwei-xue-280b84256/" target="_blank" rel="noopener">Zhiwei Xue</a></p>
   <p class="entry-authors">Next step: Ph.D. in Computer Science at National University of Singapore</p>
   <p class="entry-venue">Undergraduate Research Program in Statistics, 2023</p>
-  <p class="entry-authors"><a href="https://arxiv.org/pdf/2307.11122" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a></p>
+  <p class="entry-authors"><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a></p>
 </div>
 
 <div class="entry-block">
   <p class="entry-title"><a href="https://www.linkedin.com/in/yuhang-li-/" target="_blank" rel="noopener">Yuhang Li</a></p>
   <p class="entry-authors">Next step: Master's in Computer Science at University of Illinois, Urbana-Champaign</p>
   <p class="entry-venue">Undergraduate Research Program in Statistics, 2023</p>
-  <p class="entry-authors"><a href="https://arxiv.org/pdf/2307.11122" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a></p>
+  <p class="entry-authors"><a href="https://ml4astro.github.io/icml2023/assets/37.pdf" target="_blank" rel="noopener">Diffusion Models for Probabilistic Deconvolution of Galaxy Images</a></p>
 </div>
 
 <div class="entry-block">
